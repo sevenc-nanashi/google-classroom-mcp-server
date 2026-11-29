@@ -424,9 +424,10 @@ async function startHttpServer() {
       }
     }
   });
-  httpServer.listen(port, "127.0.0.1");
+  const ip = process.env.HOST || "0.0.0.0";
+  httpServer.listen(port, ip);
   await once(httpServer, "listening");
-  console.error(`MCP HTTP server listening at http://127.0.0.1:${port}/mcp`);
+  console.error(`MCP HTTP server listening at http://${ip}:${port}/mcp`);
 }
 
 async function main() {
